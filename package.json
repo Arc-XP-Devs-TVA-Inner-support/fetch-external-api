@@ -1,17 +1,88 @@
 {
-  "name": "arcxptest",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "fusion": "fusion",
-    "start": "fusion start",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "name": "tvazteca",
+  "version": "0.0.1",
   "keywords": [],
-  "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@arc-fusion/cli": "^3.2.0"
+    "@arc-fusion/cli": "^3.2.0",
+    "@babel/eslint-parser": "^7.28.5",
+    "@babel/plugin-proposal-decorators": "^7.4.4",
+    "@babel/preset-env": "^7.4.4",
+    "@babel/preset-react": "^7.0.0",
+    "@commitlint/cli": "^20.1.0",
+    "@commitlint/config-conventional": "^20.0.0",
+    "axios": "^1.13.2",
+    "babel-jest": "^30.2.0",
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jest": "^22.21.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "form-data": "^4.0.5",
+    "husky": "^7.0.4",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^29.4.3",
+    "lint-staged": "^12.5.0",
+    "prettier": "^2.8.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "util": "^0.12.5"
+  },
+  "dependencies": {
+    "@arc-core-components/amp-document-boilerplate": "^0.2.8-beta.0",
+    "@arcxp/shared-powerup-composer-utils": "1.0.0",
+    "@texastribune/postcss-amp": "^1.4.0",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.6.1",
+    "ora": "^5.4.1",
+    "postcss": "^8.5.6",
+    "postcss-minify": "^1.2.0",
+    "semver": "^7.6.0",
+    "thumbor-lite": "^0.1.6"
+  },
+  "jest": {
+    "testPathIgnorePatterns": [
+      "<rootDir>/(build|docs|node_modules)/"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/setup_tests.js"
+    ],
+    "collectCoverageFrom": [
+      "components/**/*.{js,jsx}"
+    ],
+    "moduleNameMapper": {
+      "^.+\\.(css|less|scss)$": "identity-obj-proxy"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marktubegroup/arcxp-migration-tvazteca.git"
+  },
+  "homepage": "https://github.com/marktubegroup/arcxp-migration-tvazteca#readme",
+  "description": "TV Azteca sites theme package for Arc Publishing",
+  "main": "index.js",
+  "scripts": {
+    "arc-themes": "node arc-themes.js",
+    "arcxp": "npx @arcxp/cli",
+    "fusion": "fusion",
+    "start": "fusion start",
+    "prepare": "husky install",
+    "lint": "eslint '{components,content,themes}/**/*.{js,jsx}' --ext .js,.jsx --no-error-on-unmatched-pattern",
+    "lint:fix": "eslint '{components,content,themes}/**/*.{js,jsx}' --ext .js,.jsx --fix --no-error-on-unmatched-pattern",
+    "format": "prettier --check \"**/*.{js,jsx,json,css,scss,md}\"",
+    "format:fix": "prettier --write \"**/*.{js,jsx,json,css,scss,md}\"",
+    "validate": "npm run lint && npm run format",
+    "validate:fix": "npm run lint:fix && npm run format:fix",
+    "deploy:sandbox": "node deployment.js --sandbox",
+    "deploy:verbose": "node deployment.js --sandbox --verbose"
+  },
+  "lint-staged": {
+    "**/*.{js,jsx,json,css,scss,md}": [
+      "npx --no-install prettier --write",
+      "npx --no-install eslint --fix '{components,content,themes}/**/*.{js,jsx}' --ext .js,.jsx --no-error-on-unmatched-pattern"
+    ]
   }
 }

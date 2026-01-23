@@ -1,5 +1,5 @@
 {
-  "displayName": "Local Developer",
+  "displayName": "Local Fusion Developer",
   "permissions": {
     "PageBuilder": {
       "global": [
@@ -8,7 +8,9 @@
         "P",
         "VRP",
         "ERP",
-        "DT"
+        "DT",
+        "RE",
+        "RD"
       ]
     }
   }

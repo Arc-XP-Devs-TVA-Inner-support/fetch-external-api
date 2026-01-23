@@ -1,7 +1,42 @@
 [
     {
+        "_id": "adn40",
+        "display_name": "ADN40",
+        "base_path": "www.adn40.com",
+        "domains": [
+            "adn40.com"
+        ],
+        "default_language": "",
+        "is_default_website": false
+    },
+    {
+        "_id": "tvazteca",
+        "display_name": "TV Azteca",
+        "base_path": "https://www.tvazteca.com",
+        "domains": [
+            "tvazteca.com"
+        ],
+        "default_language": "",
+        "is_default_website": true
+    },
+    {
+        "_id": "adnnoticias",
+        "display_name": "adnNoticias",
+        "base_path": "https://www.adn40.mx",
+        "domains": [
+            "adn40.mx"
+        ],
+        "default_language": "",
+        "is_default_website": false
+    },
+    {
         "_id": "arctraining",
         "display_name": "arctraining",
-        "is_default_website": true
+        "base_path": "https://api.dev.tvazteca.arcpublishing.com ",
+        "domains": [
+            "arctrainig.com"
+        ],
+        "default_language": "",
+        "is_default_website": false
     }
 ]
